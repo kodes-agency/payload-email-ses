@@ -23,8 +23,28 @@ jobs:
       - run: pnpm run typecheck
       - run: pnpm run test
 
+  typecheck-payload:
+    name: typecheck (payload ${{ matrix.payload }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        payload: ["3", "4.0.0-beta.15"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Install Payload ${{ matrix.payload }}
+        run: pnpm add --save-dev --ignore-workspace "payload@${{ matrix.payload }}"
+      - run: pnpm run typecheck
+      - run: pnpm run test
+
   publish:
-    needs: test
+    needs: [test, typecheck-payload]
     if: github.event_name == 'release'
     runs-on: ubuntu-latest
     permissions:
