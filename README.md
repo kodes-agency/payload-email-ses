@@ -1,6 +1,6 @@
 # payload-email-ses
 
-AWS SESv2 email adapter for [Payload CMS](https://payloadcms.com) 3.x.
+AWS SESv2 email adapter for [Payload CMS](https://payloadcms.com) 3.x and 4.x (including 4.0 betas).
 
 ## Install
 
